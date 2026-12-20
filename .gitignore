@@ -1,0 +1,5 @@
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+~$*.docx
+PSX_yahoo_2021_2025_recollected.csv
