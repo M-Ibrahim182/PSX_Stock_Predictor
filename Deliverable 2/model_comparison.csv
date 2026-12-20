@@ -1,0 +1,7 @@
+Model,Features,Before tuning (%),After tuning (%)
+Logistic regression,Price only,50.5419,50.7936
+Random forest,Price only,51.2821,51.2821
+Gradient boosting,Price only,51.6069,51.6069
+Logistic regression,Price + volume,50.6826,50.7086
+Random forest,Price + volume,50.9600,50.9600
+Gradient boosting,Price + volume,51.9669,51.9669
