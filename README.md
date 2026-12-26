@@ -73,9 +73,9 @@ Run `python -m src.train_weekly` from the repository root to fit the weekly mode
 
 ## Application and tests
 
-[app.py](app.py) renders the dashboard. [live_data.py](src/live_data.py) validates quotes and calculates inputs. [predictor.py](src/predictor.py) loads the saved models, aligns trading sessions and evaluates forecasts. For a new Streamlit Cloud deployment, select `app.py` on `main` and keep [requirements.txt](requirements.txt) at the repository root.
+[app.py](app.py) renders the dashboard. [live_data.py](src/live_data.py) validates quotes and calculates inputs. [predictor.py](src/predictor.py) loads the saved models, aligns trading sessions and evaluates forecasts. For a new Streamlit Cloud deployment, select `app.py` on `production` and keep [requirements.txt](requirements.txt) at the repository root.
 
-Run `python -m unittest discover -s tests -v` to test both launch paths, feature calculations, model results, live quote validation and interface controls. The [tests](tests/test_app.py) use a fixed quote sample and run offline.
+Run `python -m unittest discover -s tests -v` to test both forecast horizons, feature calculations, model results, live quote validation and interface controls. The [tests](tests/test_app.py) use a fixed quote sample and run offline.
 
 ## Contributors
 

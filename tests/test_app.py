@@ -13,8 +13,8 @@ from src.live_data import indicators, PKT, prepare, FIELDS
 
 
 class PredictorTests(unittest.TestCase):
-    def test_cloud_entrypoint(self):
-        entry = Path(__file__).resolve().parents[1] / "Deliverable 3" / "app.py"
+    def test_forecast_horizons(self):
+        entry = Path(__file__).resolve().parents[1] / "app.py"
         app = AppTest.from_file(str(entry), default_timeout=90).run()
         self.assertFalse(app.exception)
         self.assertFalse(app.error)
