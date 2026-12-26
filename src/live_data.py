@@ -1,4 +1,4 @@
-"""Fetch daily Karachi bars and reproduce the feature calculations from Deliverable 1."""
+"""Fetch daily Karachi bars and reproduce the feature calculations from the cleaning notebook."""
 from datetime import datetime, timedelta, timezone
 import json
 from urllib.request import Request, urlopen
@@ -6,7 +6,7 @@ from urllib.request import Request, urlopen
 import numpy as np
 import pandas as pd
 
-from predictor import FEATURES
+from src.predictor import FEATURES
 
 PKT = timezone(timedelta(hours=5))
 FIELDS = ["Open", "High", "Low", "Close", "Volume"]
@@ -14,7 +14,7 @@ FIELDS = ["Open", "High", "Low", "Close", "Volume"]
 
 def fetch(symbol):
     url = f"https://query1.finance.yahoo.com/v8/finance/chart/{symbol}.KA?range=6mo&interval=1d"
-    request = Request(url, headers={"User-Agent": "CS4135 student historical data collection"})
+    request = Request(url, headers={"User-Agent": "PSX-Stock-Predictor/1.0 (historical data analysis)"})
     with urlopen(request, timeout=18) as response:
         chart = json.load(response)["chart"]
     if chart.get("error") or not chart.get("result"):

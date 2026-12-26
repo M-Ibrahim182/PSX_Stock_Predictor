@@ -2,7 +2,7 @@
 import joblib
 import numpy as np
 from sklearn.base import clone
-from predictor import FEATURES, WEEKLY, evaluate, load_project, metrics, split, with_horizon
+from src.predictor import FEATURES, WEEKLY, evaluate, load_project, metrics, split, with_horizon
 
 
 def main():

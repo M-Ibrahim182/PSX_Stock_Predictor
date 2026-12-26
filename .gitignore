@@ -3,3 +3,9 @@ __pycache__/
 .venv/
 ~$*.docx
 PSX_yahoo_2021_2025_recollected.csv
+/Submissions/
+/*.zip
+/*.docx
+/Group 7 - Final Submission/
+.streamlit/secrets.toml
+.pytest_cache/

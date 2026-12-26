@@ -5,14 +5,23 @@ from pathlib import Path
 
 import numpy as np
 import joblib
-from predictor import WEEKLY, split, with_horizon
+from src.predictor import WEEKLY, split, with_horizon
 from streamlit.testing.v1 import AppTest
 
-from predictor import CUTOFF, FEATURES, evaluate, load_project, metrics, predict
-from live import indicators, PKT, prepare, FIELDS
+from src.predictor import CUTOFF, FEATURES, evaluate, load_project, metrics, predict
+from src.live_data import indicators, PKT, prepare, FIELDS
 
 
 class PredictorTests(unittest.TestCase):
+    def test_cloud_entrypoint(self):
+        entry = Path(__file__).resolve().parents[1] / "Deliverable 3" / "app.py"
+        app = AppTest.from_file(str(entry), default_timeout=90).run()
+        self.assertFalse(app.exception)
+        self.assertFalse(app.error)
+        self.assertEqual(app.metric[4].value, "52.20%")
+        app.radio[0].set_value("Weekly · 5 sessions").run()
+        self.assertEqual(app.metric[4].value, "50.25%")
+
     @classmethod
     def setUpClass(cls):
         cls.prices, cls.model, _ = load_project()
@@ -37,7 +46,7 @@ class PredictorTests(unittest.TestCase):
         self.assertEqual(model.get_params(), self.model.get_params())
         scored = evaluate(weekly, model)
         self.assertEqual(metrics(scored)[3].tolist(), [[461, 507], [572, 629]])
-        app = AppTest.from_file(str(Path(__file__).with_name("app.py")), default_timeout=90).run()
+        app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py"), default_timeout=90).run()
         app.radio[0].set_value("Weekly · 5 sessions").run()
         self.assertFalse(app.exception)
         self.assertEqual(app.metric[4].value, "50.25%")
@@ -82,8 +91,8 @@ class PredictorTests(unittest.TestCase):
         self.assertEqual(live.Date.iloc[-1], stock.Date.iloc[-2])
         with self.assertRaises(ValueError):
             prepare(data, "HBL", datetime(2026, 1, 15, tzinfo=PKT))
-        with patch("live.fetch", return_value=(live, now)):
-            app = AppTest.from_file(str(Path(__file__).with_name("app.py")), default_timeout=90).run()
+        with patch("src.live_data.fetch", return_value=(live, now)):
+            app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py"), default_timeout=90).run()
             app.radio[1].set_value("Live prediction").run()
             self.assertFalse(app.exception)
             self.assertIn("30 Dec 2025", app.info[0].value)
@@ -96,7 +105,7 @@ class PredictorTests(unittest.TestCase):
             self.assertEqual(app.metric[4].value, "50.25%")
 
     def test_widgets(self):
-        app = AppTest.from_file(str(Path(__file__).with_name("app.py")), default_timeout=60).run()
+        app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py"), default_timeout=60).run()
         self.assertFalse(app.exception)
         self.assertFalse(app.error)
         self.assertEqual(len(app.tabs), 4)

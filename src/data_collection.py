@@ -1,4 +1,4 @@
-"""Download daily prices and volume for the Group 7 project.
+"""Download daily prices and volume for the historical PSX dataset.
 
 The original CSV was collected with yfinance. This script reads the same
 daily quote fields directly from Yahoo Finance using Python's standard library.
@@ -15,7 +15,7 @@ from urllib.request import Request, urlopen
 STOCKS = ["OGDC", "HBL", "MCB", "PPL", "PSO", "HUBC", "LUCK", "DGKC", "FFC", "SYS", "UBL"]
 COLUMNS = ["Date", "Symbol", "Open", "High", "Low", "Close", "Volume"]
 KARACHI = timezone(timedelta(hours=5))
-OUTPUT = Path(__file__).with_name("PSX_yahoo_2021_2025_recollected.csv")
+OUTPUT = Path(__file__).resolve().parents[1] / "data" / "raw" / "PSX_yahoo_2021_2025_recollected.csv"
 
 
 def download_stock(symbol):
@@ -28,7 +28,7 @@ def download_stock(symbol):
     url += f"?period1={start}&period2={end}&interval=1d"
 
     # Ask Yahoo for one stock and read its reply as a Python dictionary.
-    request = Request(url, headers={"User-Agent": "CS4135 student historical data collection"})
+    request = Request(url, headers={"User-Agent": "PSX-Stock-Predictor/1.0 (historical data analysis)"})
     try:
         with urlopen(request, timeout=30) as response:
             chart = json.load(response)["chart"]

@@ -1,4 +1,4 @@
-"""Inference and chronological evaluation using Deliverable 2's exact split."""
+"""Load PSX models, generate forecasts and score the held-out period."""
 from pathlib import Path
 
 import joblib
@@ -7,10 +7,10 @@ import pandas as pd
 from sklearn.metrics import accuracy_score, balanced_accuracy_score, confusion_matrix
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT / "Deliverable 1" / "psx_clean.csv"
-MODEL = ROOT / "Deliverable 2" / "best_psx_model.joblib"
-WEEKLY = Path(__file__).with_name("weekly_psx_model.joblib")
-SCORES = MODEL.with_name("model_comparison.csv")
+DATA = ROOT / "data" / "processed" / "psx_clean.csv"
+MODEL = ROOT / "models" / "daily_model.joblib"
+WEEKLY = ROOT / "models" / "weekly_model.joblib"
+SCORES = ROOT / "results" / "model_comparison.csv"
 FEATURES = ["Return1Pct", "Return5Pct", "Return20Pct", "GapPct", "RangePct",
             "OpenClosePct", "Volatility10Pct", "RelativeVolume20"]
 CUTOFF = pd.Timestamp("2025-01-02")
