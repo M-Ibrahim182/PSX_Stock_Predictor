@@ -25,7 +25,7 @@ From the repository root in PowerShell, use Python 3.12.
 
 ```powershell
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r "Deliverable 3/requirements.txt"
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m streamlit run "Deliverable 3/app.py"
 ```
 
@@ -50,7 +50,9 @@ Include these files in the GitHub branch used for hosting.
 - `Deliverable 1/psx_clean.csv`
 - `Deliverable 2/best_psx_model.joblib`
 - `Deliverable 2/model_comparison.csv`
-- The entire `Deliverable 3` folder and root `.streamlit/config.toml`
+- The entire `Deliverable 3` folder, root `requirements.txt` and `.streamlit/config.toml`
+
+Keep the requirements file at the repository root. The cloud installer split the space in the nested folder name when processing dependencies.
 
 Use only the trusted model produced by the project notebook. Joblib files can execute code when loaded.
 For Streamlit Community Cloud select the repository and branch, use `Deliverable 3/app.py` as the entry point and choose Python 3.12. Check the deployed URL in a signed-out window before submitting.
